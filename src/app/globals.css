@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens                                                      */
+/* ------------------------------------------------------------------ */
+:root {
+  /* Space / surfaces */
+  --color-space: #05070f; /* very dark navy, page base */
+  --color-abyss: #03040a; /* near-black blue, deepest surface */
+  --color-navy: #0a1226; /* raised navy surface */
+  --color-panel: #0c1730; /* card / panel surface */
+  --color-panel-2: #101d3a;
+
+  /* Accents */
+  --color-cyan: #43d4ff; /* primary glowing cyan */
+  --color-cyan-strong: #6fe4ff;
+  --color-blue: #3f7dff; /* secondary bright blue */
+  --color-gold: #f2c063; /* warm amber / gold accent */
+
+  /* Text */
+  --color-ink: #eaf1ff; /* warm-cool off-white */
+  --color-ink-soft: #c3d0e6;
+  --color-muted: #8ea3c4; /* cool blue-grey secondary text */
+
+  /* Borders / lines */
+  --border-cyan: rgba(67, 212, 255, 0.22);
+  --border-cyan-strong: rgba(67, 212, 255, 0.4);
+  --border-gold: rgba(242, 192, 99, 0.4);
+
+  --shadow-glow: 0 0 40px -12px rgba(67, 212, 255, 0.55);
+}
+
+/* Map tokens to Tailwind utilities (bg-space, text-ink, border-cyan …) */
+@theme inline {
+  --color-space: var(--color-space);
+  --color-abyss: var(--color-abyss);
+  --color-navy: var(--color-navy);
+  --color-panel: var(--color-panel);
+  --color-panel-2: var(--color-panel-2);
+  --color-cyan: var(--color-cyan);
+  --color-cyan-strong: var(--color-cyan-strong);
+  --color-blue: var(--color-blue);
+  --color-gold: var(--color-gold);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-muted: var(--color-muted);
+
+  --font-display: var(--font-orbitron), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Segoe UI", system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-space);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* subtle nebula washes layered over the base navy */
+  background-image:
+    radial-gradient(90rem 60rem at 85% -10%, rgba(63, 125, 255, 0.14), transparent 60%),
+    radial-gradient(70rem 50rem at 5% 8%, rgba(67, 212, 255, 0.08), transparent 60%),
+    radial-gradient(60rem 60rem at 50% 120%, rgba(63, 125, 255, 0.1), transparent 60%);
+  background-attachment: fixed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Consistent, visible focus ring for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reusable helpers                                                   */
+/* ------------------------------------------------------------------ */
+.section-heading {
+  font-family: var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Heading flanked by thin cyan rule lines, as in the reference */
+.rule-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 3vw, 2rem);
+}
+.rule-heading::before,
+.rule-heading::after {
+  content: "";
+  height: 1px;
+  flex: 1 1 auto;
+  max-width: 8rem;
+  background: linear-gradient(90deg, transparent, var(--border-cyan-strong), transparent);
+}
+
+/* Faint hairline divider between sections */
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-cyan), transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Living-Galaxy keyframes                                            */
+/* ------------------------------------------------------------------ */
+@keyframes hero-zoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes star-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: var(--star-min, 0.25);
+  }
+  50% {
+    opacity: var(--star-max, 0.9);
+  }
+}
+
+@keyframes light-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes tower-surge {
+  0%,
+  82%,
+  100% {
+    opacity: 0.3;
+    transform: scaleY(0.6);
+  }
+  88% {
+    opacity: 0.9;
+    transform: scaleY(1.15);
+  }
+}
+
+/* Ships travel right-to-left across the upper/right sky */
+@keyframes ship-cross {
+  0% {
+    opacity: 0;
+    transform: translate3d(12vw, 0, 0);
+  }
+  8% {
+    opacity: var(--ship-opacity, 0.5);
+  }
+  60% {
+    opacity: var(--ship-opacity, 0.5);
+  }
+  72% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-115vw, -6vh, 0);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Staggered content reveal on first paint */
+.reveal {
+  opacity: 0;
+  animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    animation: none;
+  }
+
+  .fx-animated {
+    animation: none !important;
+  }
+}
