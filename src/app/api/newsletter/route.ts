@@ -1,26 +1,36 @@
 import { NextResponse } from "next/server";
 
 /**
- * Newsletter signup — server-side Brevo Double-Opt-In.
+ * Newsletter signup — Brevo pending list + Automation-driven Double-Opt-In.
  *
- * The Brevo API key is used ONLY here (server-side) and is never sent to the
- * browser. We never return raw Brevo responses, and we never reveal whether an
- * address already exists (duplicate states are answered with a neutral success).
+ * Brevo's `POST /v3/contacts/doubleOptinConfirmation` endpoint requires a
+ * Brevo-managed DOI template and rejects custom templates with "An active DOI
+ * template does not exist." We therefore use the documented external-form flow
+ * instead: the website only ever writes the address to a *temporary pending
+ * list*, and a Brevo Automation owns the rest of the opt-in (confirmation mail,
+ * link click, move to the final list, removal from the pending list).
+ *
+ * Consequences for this route:
+ *  - it never adds anyone to the final newsletter list,
+ *  - it never sends email itself,
+ *  - the Brevo API key is used ONLY here (server-side) and never reaches the
+ *    browser,
+ *  - raw Brevo responses are never forwarded, and an address that already
+ *    exists is answered with the same neutral success as a new one.
  */
 
 export const runtime = "nodejs";
 
-const BREVO_DOI_ENDPOINT =
-  "https://api.brevo.com/v3/contacts/doubleOptinConfirmation";
+const BREVO_CONTACTS_ENDPOINT = "https://api.brevo.com/v3/contacts";
 
-// A pragmatic RFC-ish check — the real validation is Brevo's + the DOI email.
+// A pragmatic RFC-ish check — the real validation is Brevo's + the opt-in mail.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_EMAIL_LENGTH = 254; // RFC 5321
 const MAX_FIELD_LENGTH = 320; // guard against oversized payloads
 const REQUEST_TIMEOUT_MS = 8000;
 
 const SUCCESS_MESSAGE =
-  "Please check your inbox and confirm your subscription.";
+  "Almost there — please check your inbox and confirm your email address.";
 
 /**
  * Best-effort in-memory rate limit.
@@ -152,6 +162,16 @@ function subscriptionFailed(status: 500 | 502, debug?: string) {
   );
 }
 
+/**
+ * Brevo answers an already-known contact with a 400 `duplicate_parameter`.
+ * With `updateEnabled: true` this should not normally happen, but it can still
+ * surface (e.g. a race between two submissions), and it must never be used to
+ * tell the visitor whether the address was already on file.
+ */
+function isDuplicateContact(status: number, code: string): boolean {
+  return status === 400 && /duplicate|already|exist/i.test(code);
+}
+
 export async function POST(req: Request) {
   // 1) Lightweight rate limit (cheap, before any parsing).
   if (isRateLimited(getClientIp(req))) {
@@ -195,37 +215,33 @@ export async function POST(req: Request) {
   }
 
   // 5) Validate server configuration (never expose which piece is missing).
+  //    Only the pending list is required here — BREVO_FINAL_LIST_ID is consumed
+  //    by the Brevo Automation, not by this route.
   const apiKey = process.env.BREVO_API_KEY;
-  const listId = Number(process.env.BREVO_LIST_ID);
-  const templateId = Number(process.env.BREVO_DOI_TEMPLATE_ID);
-  const redirectionUrl = process.env.BREVO_DOI_REDIRECT_URL;
-  if (
-    !apiKey ||
-    !Number.isInteger(listId) ||
-    listId <= 0 ||
-    !Number.isInteger(templateId) ||
-    templateId <= 0 ||
-    !redirectionUrl
-  ) {
+  const pendingListId = Number(process.env.BREVO_PENDING_LIST_ID);
+  if (!apiKey || !Number.isInteger(pendingListId) || pendingListId <= 0) {
     console.error(
-      "[newsletter] Missing/invalid Brevo configuration (BREVO_API_KEY, BREVO_LIST_ID, BREVO_DOI_TEMPLATE_ID, BREVO_DOI_REDIRECT_URL).",
+      "[newsletter] Missing/invalid Brevo configuration (BREVO_API_KEY, BREVO_PENDING_LIST_ID).",
     );
     // Debug reports only *presence/shape*, never the configured values.
     return subscriptionFailed(
       500,
       "Invalid Brevo configuration: " +
         `apiKey=${apiKey ? "set" : "missing"}, ` +
-        `listId=${Number.isInteger(listId) && listId > 0 ? "ok" : "invalid"}, ` +
-        `templateId=${Number.isInteger(templateId) && templateId > 0 ? "ok" : "invalid"}, ` +
-        `redirectUrl=${redirectionUrl ? "set" : "missing"}.`,
+        `pendingListId=${
+          Number.isInteger(pendingListId) && pendingListId > 0
+            ? "ok"
+            : "invalid"
+        }.`,
     );
   }
 
-  // 6) Call Brevo's Double-Opt-In endpoint.
+  // 6) Add the contact to the *pending* list only. The Brevo Automation sends
+  //    the confirmation email and performs the move to the final list.
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
-    const brevoRes = await fetch(BREVO_DOI_ENDPOINT, {
+    const brevoRes = await fetch(BREVO_CONTACTS_ENDPOINT, {
       method: "POST",
       headers: {
         accept: "application/json",
@@ -234,13 +250,14 @@ export async function POST(req: Request) {
       },
       body: JSON.stringify({
         email: normalizedEmail,
-        includeListIds: [listId],
-        templateId,
-        redirectionUrl,
+        listIds: [pendingListId],
+        updateEnabled: true,
       }),
       signal: controller.signal,
     });
 
+    // 201 Created (new contact) and 204 No Content (existing contact updated)
+    // are both a success for us.
     if (brevoRes.ok) return success();
 
     // Inspect the error body. Only `code` and `message` are read — the request
@@ -260,16 +277,14 @@ export async function POST(req: Request) {
     }
 
     // Duplicate / already-known contact → neutral success (no enumeration).
-    if (brevoRes.status === 400 && /duplicate|already|exist/i.test(brevoCode)) {
-      return success();
-    }
+    if (isDuplicateContact(brevoRes.status, brevoCode)) return success();
 
     // Safe diagnostic log: debug flag, HTTP status, Brevo code and message only.
     console.error(
-      `[newsletter] Brevo request failed (debugEnabled=${isDebugEnabled()}, status=${brevoRes.status}, code=${brevoCode || "unknown"}, message=${sanitizeDebug(brevoMessage) || "none"}).`,
+      `[newsletter] Brevo contact request failed (debugEnabled=${isDebugEnabled()}, status=${brevoRes.status}, code=${brevoCode || "unknown"}, message=${sanitizeDebug(brevoMessage) || "none"}).`,
     );
 
-    const brevoDebug = `Brevo responded ${brevoRes.status} (code=${brevoCode || "unknown"}, message=${brevoMessage || "none"}).`;
+    const brevoDebug = `POST /v3/contacts responded ${brevoRes.status} (code=${brevoCode || "unknown"}, message=${brevoMessage || "none"}).`;
 
     if (brevoRes.status === 429) return rateLimited(brevoDebug);
 
@@ -280,11 +295,11 @@ export async function POST(req: Request) {
         ? "timeout"
         : "network_error";
     console.error(
-      `[newsletter] Brevo request error (debugEnabled=${isDebugEnabled()}, status=none, code=${reason}, message=none).`,
+      `[newsletter] Brevo contact request error (debugEnabled=${isDebugEnabled()}, status=none, code=${reason}, message=none).`,
     );
     return subscriptionFailed(
       502,
-      `Brevo request did not complete (${reason}, timeout=${REQUEST_TIMEOUT_MS}ms).`,
+      `POST /v3/contacts did not complete (${reason}, timeout=${REQUEST_TIMEOUT_MS}ms).`,
     );
   } finally {
     clearTimeout(timeout);

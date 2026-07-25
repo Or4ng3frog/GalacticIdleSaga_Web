@@ -82,11 +82,11 @@ export function NewsletterSection() {
       if (res.ok && data.success) {
         setStatus("success");
         setEmail("");
-        // Fire only after the signup flow was successfully initiated.
-        // No email address or PII is ever sent to analytics.
+        // Fire only after the address was accepted onto the Brevo pending
+        // list. No email address or PII is ever sent to analytics.
         trackEvent(AnalyticsEvent.newsletterSubmit, {
           source: "landing_page",
-          method: "brevo_double_opt_in",
+          method: "brevo_automation_double_opt_in",
         });
         return;
       }

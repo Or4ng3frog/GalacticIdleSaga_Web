@@ -30,12 +30,27 @@ export default function PrivacyPage() {
           service provider, which handles delivery of newsletter emails.
         </li>
         <li>
-          Brevo sends you a confirmation email. You are only added to the
-          newsletter list after you click the confirmation link — so no one can
-          subscribe your address without access to your inbox.
+          Your address is first stored only in a{" "}
+          <strong className="text-ink-soft">
+            temporary confirmation list
+          </strong>{" "}
+          at Brevo. It is not part of our newsletter list at this point.
         </li>
         <li>
-          If you do not confirm, your address is not added to the active list.
+          An automated workflow at Brevo then sends you a confirmation email.
+        </li>
+        <li>
+          Only after you click the confirmation link is your address moved to
+          the final newsletter list and removed from the temporary confirmation
+          list — so no one can subscribe your address without access to your
+          inbox.
+        </li>
+        <li>
+          If you do not confirm, your address stays in the temporary list and{" "}
+          <strong className="text-ink-soft">
+            never receives newsletter campaigns
+          </strong>
+          .
         </li>
         <li>
           You can unsubscribe at any time using the unsubscribe link included in
@@ -44,9 +59,12 @@ export default function PrivacyPage() {
       </ul>
       <p className="rounded-md border border-[color:var(--border-cyan)] bg-[color:var(--color-panel)]/50 px-4 py-3 text-sm text-muted">
         <strong className="text-ink-soft">TODO (legal):</strong> The controller
-        identity, legal basis, data-retention periods, Brevo data-processing
-        agreement, and any international-transfer disclosures still require review
-        and finalization with qualified legal advice before production launch.
+        identity, legal basis, Brevo data-processing agreement, and any
+        international-transfer disclosures still require review and finalization
+        with qualified legal advice before production launch. This also includes
+        the <strong className="text-ink-soft">retention and deletion period
+        for unconfirmed addresses</strong> held in the temporary confirmation
+        list, which is not yet defined.
       </p>
       <h2 className="font-display text-lg font-semibold text-ink">
         Analytics &amp; cookies
