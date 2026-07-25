@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { footerLinks } from "@/data/siteContent";
 import { Wordmark } from "./Wordmark";
+import { CookieSettingsButton } from "./analytics/CookieSettingsButton";
 
 export function Footer() {
   return (
@@ -15,7 +16,7 @@ export function Footer() {
         </Link>
 
         <nav aria-label="Footer">
-          <ul className="flex items-center gap-6">
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             {footerLinks.map((link) => (
               <li key={link.href}>
                 <Link
@@ -26,6 +27,9 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <CookieSettingsButton className="text-sm text-muted transition-colors hover:text-cyan" />
+            </li>
           </ul>
         </nav>
       </div>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { navLinks, hero } from "@/data/siteContent";
+import { AnalyticsEvent, trackEvent } from "@/lib/analytics";
 import { Wordmark } from "./Wordmark";
 
 export function Header() {
@@ -58,6 +59,12 @@ export function Header() {
               <li key={link.href}>
                 <a
                   href={link.href}
+                  onClick={() =>
+                    trackEvent(AnalyticsEvent.navigationClick, {
+                      section: link.label,
+                      location: "header",
+                    })
+                  }
                   className="text-sm font-medium tracking-wide text-ink-soft transition-colors hover:text-cyan"
                 >
                   {link.label}
@@ -67,6 +74,9 @@ export function Header() {
           </ul>
           <a
             href={hero.primaryCta.href}
+            onClick={() =>
+              trackEvent(AnalyticsEvent.earlyUpdatesClick, { location: "header" })
+            }
             className="rounded-md border border-[color:var(--border-cyan-strong)] bg-cyan/10 px-4 py-2 text-sm font-semibold text-cyan-strong transition-all hover:bg-cyan/20 hover:shadow-[0_0_24px_-8px_var(--color-cyan)]"
           >
             {hero.primaryCta.label}
@@ -113,7 +123,13 @@ export function Header() {
             <li key={link.href}>
               <a
                 href={link.href}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  trackEvent(AnalyticsEvent.navigationClick, {
+                    section: link.label,
+                    location: "mobile_menu",
+                  });
+                  setMenuOpen(false);
+                }}
                 className="block rounded-md px-3 py-3 text-base font-medium text-ink-soft transition-colors hover:bg-cyan/10 hover:text-cyan"
               >
                 {link.label}
@@ -123,7 +139,12 @@ export function Header() {
           <li className="pt-2">
             <a
               href={hero.primaryCta.href}
-              onClick={() => setMenuOpen(false)}
+              onClick={() => {
+                trackEvent(AnalyticsEvent.earlyUpdatesClick, {
+                  location: "mobile_menu",
+                });
+                setMenuOpen(false);
+              }}
               className="block rounded-md border border-[color:var(--border-cyan-strong)] bg-cyan/10 px-3 py-3 text-center text-base font-semibold text-cyan-strong"
             >
               {hero.primaryCta.label}

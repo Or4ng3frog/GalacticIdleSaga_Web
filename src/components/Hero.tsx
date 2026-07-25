@@ -1,6 +1,8 @@
 import { hero } from "@/data/siteContent";
+import { AnalyticsEvent } from "@/lib/analytics";
 import { Icon } from "./Icon";
 import { HeroVisual } from "./HeroVisual";
+import { TrackedLink } from "./analytics/TrackedLink";
 
 export function Hero() {
   return (
@@ -49,18 +51,22 @@ export function Hero() {
             className="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
             style={{ ["--reveal-delay" as string]: "400ms" }}
           >
-            <a
+            <TrackedLink
               href={hero.primaryCta.href}
+              event={AnalyticsEvent.earlyUpdatesClick}
+              eventParams={{ location: "hero" }}
               className="inline-flex items-center justify-center rounded-md bg-gradient-to-b from-[color:var(--color-blue)] to-[#2c5fe0] px-7 py-3.5 text-base font-semibold text-white shadow-[0_0_30px_-8px_var(--color-blue)] transition-transform hover:-translate-y-0.5 hover:shadow-[0_0_38px_-6px_var(--color-blue)]"
             >
               {hero.primaryCta.label}
-            </a>
-            <a
+            </TrackedLink>
+            <TrackedLink
               href={hero.secondaryCta.href}
+              event={AnalyticsEvent.exploreVisionClick}
+              eventParams={{ location: "hero" }}
               className="inline-flex items-center justify-center rounded-md border border-[color:var(--border-cyan-strong)] bg-white/[0.03] px-7 py-3.5 text-base font-semibold text-ink backdrop-blur-sm transition-colors hover:border-[color:var(--color-cyan)] hover:text-cyan"
             >
               {hero.secondaryCta.label}
-            </a>
+            </TrackedLink>
           </div>
 
           <ul

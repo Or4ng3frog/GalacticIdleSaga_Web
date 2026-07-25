@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { newsletter } from "@/data/siteContent";
+import { AnalyticsEvent, trackEvent } from "@/lib/analytics";
 
 type Status = "idle" | "error" | "success";
 
@@ -25,6 +26,7 @@ export function NewsletterSection() {
     // For now we only confirm locally — no data leaves the browser.
     setStatus("success");
     setEmail("");
+    trackEvent(AnalyticsEvent.newsletterSubmit, { location: "newsletter_section" });
   }
 
   return (
