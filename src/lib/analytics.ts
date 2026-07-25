@@ -17,6 +17,7 @@ export const AnalyticsEvent = {
   earlyUpdatesClick: "early_updates_click",
   exploreVisionClick: "explore_vision_click",
   newsletterSubmit: "newsletter_submit",
+  newsletterSubmitError: "newsletter_submit_error",
   navigationClick: "navigation_click",
   cookieAccept: "cookie_accept",
   cookieDecline: "cookie_decline",

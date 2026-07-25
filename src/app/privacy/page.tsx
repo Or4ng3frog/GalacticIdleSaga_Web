@@ -18,10 +18,35 @@ export default function PrivacyPage() {
         Newsletter sign-up
       </h2>
       <p>
-        The &ldquo;Get Early Updates&rdquo; form is currently a local demo. No
-        email address you enter is sent or stored anywhere. Once a real mailing
-        provider is connected, this page will describe exactly what is collected,
-        why, and how to opt out.
+        When you submit your email address through the &ldquo;Get Early
+        Updates&rdquo; form, we use a{" "}
+        <strong className="text-ink-soft">Double-Opt-In</strong> process to
+        register you for our newsletter.
+      </p>
+      <ul className="list-disc space-y-2 pl-5 text-ink-soft">
+        <li>
+          Your email address is sent to{" "}
+          <strong className="text-ink-soft">Brevo</strong>, our email/newsletter
+          service provider, which handles delivery of newsletter emails.
+        </li>
+        <li>
+          Brevo sends you a confirmation email. You are only added to the
+          newsletter list after you click the confirmation link — so no one can
+          subscribe your address without access to your inbox.
+        </li>
+        <li>
+          If you do not confirm, your address is not added to the active list.
+        </li>
+        <li>
+          You can unsubscribe at any time using the unsubscribe link included in
+          every newsletter email.
+        </li>
+      </ul>
+      <p className="rounded-md border border-[color:var(--border-cyan)] bg-[color:var(--color-panel)]/50 px-4 py-3 text-sm text-muted">
+        <strong className="text-ink-soft">TODO (legal):</strong> The controller
+        identity, legal basis, data-retention periods, Brevo data-processing
+        agreement, and any international-transfer disclosures still require review
+        and finalization with qualified legal advice before production launch.
       </p>
       <h2 className="font-display text-lg font-semibold text-ink">
         Analytics &amp; cookies
