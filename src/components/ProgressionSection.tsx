@@ -11,14 +11,14 @@ export function ProgressionSection() {
     <section
       id="progression"
       aria-labelledby="progression-heading"
-      className="relative py-20 sm:py-24"
+      className="relative py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading id="progression-heading">
           {progressionHeading}
         </SectionHeading>
 
-        <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-4">
+        <ol className="relative mt-10 grid gap-8 md:grid-cols-4 md:gap-4">
           {/* Desktop connecting line */}
           <span
             aria-hidden="true"
@@ -50,7 +50,7 @@ export function ProgressionSection() {
           ))}
         </ol>
 
-        <p className="mx-auto mt-12 max-w-2xl text-center text-sm text-muted sm:text-base">
+        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted sm:text-base">
           {progressionCaption}
         </p>
       </div>

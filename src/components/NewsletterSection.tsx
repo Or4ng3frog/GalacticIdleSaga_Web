@@ -31,7 +31,7 @@ export function NewsletterSection() {
     <section
       id="updates"
       aria-labelledby="updates-heading"
-      className="relative overflow-hidden py-24 sm:py-28"
+      className="relative overflow-hidden pb-24 pt-16 sm:pb-28 sm:pt-20"
     >
       {/* Planet-rim / space glow backdrop */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
@@ -77,7 +77,7 @@ export function NewsletterSection() {
           </div>
           <button
             type="submit"
-            className="rounded-md bg-gradient-to-b from-[color:var(--color-blue)] to-[#2c5fe0] px-7 py-3 text-base font-semibold text-white shadow-[0_0_28px_-10px_var(--color-blue)] transition-transform hover:-translate-y-0.5"
+            className="rounded-md border border-[color:var(--border-cyan-strong)] bg-gradient-to-b from-[color:var(--color-blue)] to-[#2c5fe0] px-7 py-3 text-base font-semibold text-white shadow-[0_0_26px_-8px_var(--color-cyan)] transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_0_34px_-6px_var(--color-cyan)]"
           >
             {newsletter.cta}
           </button>

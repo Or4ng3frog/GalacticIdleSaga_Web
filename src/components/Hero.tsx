@@ -28,7 +28,7 @@ export function Hero() {
 
           <h1
             id="hero-heading"
-            className="reveal mt-5 font-display font-bold leading-[1.08] text-ink [font-size:clamp(1.7rem,6.5vw,3.75rem)]"
+            className="reveal mt-5 font-display font-bold leading-[1.08] text-ink [font-size:clamp(1.65rem,6vw,3.5rem)]"
             style={{ ["--reveal-delay" as string]: "120ms" }}
           >
             {hero.headlineLines.map((line, i) => (
@@ -64,15 +64,15 @@ export function Hero() {
           </div>
 
           <ul
-            className="reveal mt-8 flex flex-wrap gap-2.5"
+            className="reveal mt-8 flex flex-wrap gap-2 lg:flex-nowrap"
             style={{ ["--reveal-delay" as string]: "540ms" }}
           >
             {hero.chips.map((chip) => (
               <li
                 key={chip.label}
-                className="inline-flex items-center gap-2 rounded-full border border-[color:var(--border-cyan)] bg-[color:var(--color-panel)]/50 px-3.5 py-1.5 text-xs font-medium text-ink-soft backdrop-blur-sm sm:text-sm"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[color:var(--border-cyan)] bg-[color:var(--color-panel)]/50 px-3 py-1.5 text-xs font-medium text-ink-soft backdrop-blur-sm sm:text-[0.8rem]"
               >
-                <Icon name={chip.icon} className="h-4 w-4 text-cyan" />
+                <Icon name={chip.icon} className="h-3.5 w-3.5 shrink-0 text-cyan" />
                 {chip.label}
               </li>
             ))}

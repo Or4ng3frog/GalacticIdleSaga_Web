@@ -13,7 +13,6 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <div className="hairline mx-auto max-w-7xl" />
         <FeatureSection />
         <ColonyVision />
         <ProgressionSection />

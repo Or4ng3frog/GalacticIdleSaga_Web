@@ -110,14 +110,27 @@ export const progressionSteps: ProgressStep[] = [
 export type RoadmapPhase = {
   phase: string;
   title: string;
+  image: string;
 };
 
 export const roadmapHeading = "The Journey Ahead";
 
 export const roadmap: RoadmapPhase[] = [
-  { phase: "Phase 1", title: "Playable Colony Prototype" },
-  { phase: "Phase 2", title: "Hero Progression & Combat" },
-  { phase: "Phase 3", title: "Arena, Expeditions & Expanded Systems" },
+  {
+    phase: "Phase 1",
+    title: "Playable Colony Prototype",
+    image: "/images/roadmap-phase-1-colony-prototype.png",
+  },
+  {
+    phase: "Phase 2",
+    title: "Hero Progression & Combat",
+    image: "/images/roadmap-phase-2-hero-progression-combat.png",
+  },
+  {
+    phase: "Phase 3",
+    title: "Arena, Expeditions & Expanded Systems",
+    image: "/images/roadmap-phase-3-arena-expeditions-expanded-systems.png",
+  },
 ];
 
 export const newsletter = {
