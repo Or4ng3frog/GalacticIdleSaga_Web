@@ -18,13 +18,27 @@ const MESSAGES: Record<Exclude<Status, "idle">, string> = {
   error: "Something went wrong. Please try again in a moment.",
 };
 
+type NewsletterResponse = {
+  success?: boolean;
+  code?: string;
+  message?: string;
+  debugMode?: boolean;
+  debug?: string;
+};
+
 export function NewsletterSection() {
   const inputId = useId();
   const messageId = useId();
   const honeypotId = useId();
+  const debugId = useId();
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState(""); // honeypot — must stay empty
   const [status, setStatus] = useState<Status>("idle");
+  // Sanitized server diagnostics — only ever populated when the API runs with
+  // NEWSLETTER_DEBUG=1. Kept across edits of the input so the text stays
+  // readable while the user reacts to the error; cleared on the next submit.
+  const [debugMode, setDebugMode] = useState(false);
+  const [debug, setDebug] = useState("");
   // Synchronous guard: state updates are async, so a ref reliably blocks
   // rapid duplicate submissions that fire before the re-render disables the UI.
   const pendingRef = useRef(false);
@@ -43,6 +57,9 @@ export function NewsletterSection() {
 
     pendingRef.current = true;
     setStatus("loading");
+    // A fresh attempt starts from a clean diagnostic slate.
+    setDebugMode(false);
+    setDebug("");
     try {
       const res = await fetch("/api/newsletter", {
         method: "POST",
@@ -50,11 +67,16 @@ export function NewsletterSection() {
         body: JSON.stringify({ email: trimmed, company }),
       });
 
-      let data: { success?: boolean; code?: string } = {};
+      let data: NewsletterResponse = {};
       try {
-        data = await res.json();
+        data = (await res.json()) as NewsletterResponse;
       } catch {
         /* ignore non-JSON body */
+      }
+
+      if (data.debugMode === true) {
+        setDebugMode(true);
+        setDebug(typeof data.debug === "string" ? data.debug : "");
       }
 
       if (res.ok && data.success) {
@@ -88,6 +110,11 @@ export function NewsletterSection() {
       pendingRef.current = false;
     }
   }
+
+  // `debugMode` is only ever set from a *failed* response, and it survives the
+  // status reset that editing the input triggers — the diagnostics stay on
+  // screen until the next submit, instead of vanishing on the first keystroke.
+  const showDebug = debugMode && !isLoading;
 
   const message = status === "idle" ? " " : MESSAGES[status];
   const tone =
@@ -184,6 +211,17 @@ export function NewsletterSection() {
         >
           {message}
         </p>
+
+        {/* Sanitized server diagnostics — only rendered when the API was
+            deployed with NEWSLETTER_DEBUG=1 and the request failed. */}
+        {showDebug && (
+          <pre
+            id={debugId}
+            className="mx-auto mt-3 max-w-lg overflow-x-auto whitespace-pre-wrap break-words rounded-md border border-[color:var(--border-cyan-strong)] bg-[color:var(--color-abyss)]/80 p-3 text-left font-mono text-xs text-muted"
+          >
+            {`debug: ${debug || "(no details returned)"}`}
+          </pre>
+        )}
       </div>
     </section>
   );

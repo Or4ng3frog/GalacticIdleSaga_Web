@@ -56,6 +56,55 @@ function getClientIp(req: Request): string {
   return req.headers.get("x-real-ip")?.trim() || "unknown";
 }
 
+/**
+ * Opt-in diagnostics.
+ *
+ * When NEWSLETTER_DEBUG === "1" the error responses carry a short, sanitized
+ * `debug` string so a failing signup can be diagnosed from the browser without
+ * shell access to the deployment logs. It stays OFF unless explicitly enabled,
+ * and the payload is always run through `sanitizeDebug()` first.
+ */
+function isDebugEnabled(): boolean {
+  return process.env.NEWSLETTER_DEBUG === "1";
+}
+
+const MAX_DEBUG_LENGTH = 300;
+
+/**
+ * Strip anything that must never leave the server: the Brevo API key and any
+ * full email address (the local part is masked, the domain is kept because it
+ * is what makes a delivery problem diagnosable).
+ */
+function sanitizeDebug(text: string): string {
+  let out = text;
+
+  const apiKey = process.env.BREVO_API_KEY;
+  if (apiKey && apiKey.length >= 8) {
+    out = out.split(apiKey).join("[redacted-api-key]");
+  }
+  // Any residual key-shaped token (Brevo keys are `xkeysib-…`).
+  out = out.replace(/xkeysib-[A-Za-z0-9_-]+/gi, "[redacted-api-key]");
+  // Mask the local part of any email address.
+  out = out.replace(
+    /[^\s@<>"']+@([^\s@<>"']+\.[^\s@<>"']+)/g,
+    "[redacted-email]@$1",
+  );
+
+  out = out.replace(/\s+/g, " ").trim();
+  return out.length > MAX_DEBUG_LENGTH
+    ? `${out.slice(0, MAX_DEBUG_LENGTH)}…`
+    : out;
+}
+
+/** Adds `debugMode` / `debug` to an error body when diagnostics are enabled. */
+function withDebug<T extends Record<string, unknown>>(
+  body: T,
+  debug?: string,
+): T & { debugMode?: true; debug?: string } {
+  if (!isDebugEnabled()) return body;
+  return { ...body, debugMode: true, debug: sanitizeDebug(debug ?? "") };
+}
+
 // --- response helpers (each returns a fresh NextResponse) ---
 function success() {
   return NextResponse.json(
@@ -63,49 +112,62 @@ function success() {
     { status: 200 },
   );
 }
-function invalidEmail() {
+function invalidEmail(debug?: string) {
   return NextResponse.json(
-    {
-      success: false,
-      code: "INVALID_EMAIL",
-      message: "Please enter a valid email address.",
-    },
+    withDebug(
+      {
+        success: false,
+        code: "INVALID_EMAIL",
+        message: "Please enter a valid email address.",
+      },
+      debug,
+    ),
     { status: 400 },
   );
 }
-function rateLimited() {
+function rateLimited(debug?: string) {
   return NextResponse.json(
-    {
-      success: false,
-      code: "RATE_LIMITED",
-      message: "Too many requests. Please try again later.",
-    },
+    withDebug(
+      {
+        success: false,
+        code: "RATE_LIMITED",
+        message: "Too many requests. Please try again later.",
+      },
+      debug,
+    ),
     { status: 429 },
   );
 }
-function subscriptionFailed(status: 500 | 502) {
+function subscriptionFailed(status: 500 | 502, debug?: string) {
   return NextResponse.json(
-    {
-      success: false,
-      code: "SUBSCRIPTION_FAILED",
-      message: "We could not start your subscription. Please try again later.",
-    },
+    withDebug(
+      {
+        success: false,
+        code: "SUBSCRIPTION_FAILED",
+        message: "We could not start your subscription. Please try again later.",
+      },
+      debug,
+    ),
     { status },
   );
 }
 
 export async function POST(req: Request) {
   // 1) Lightweight rate limit (cheap, before any parsing).
-  if (isRateLimited(getClientIp(req))) return rateLimited();
+  if (isRateLimited(getClientIp(req))) {
+    return rateLimited("Rate limited by the in-memory per-instance limiter.");
+  }
 
   // 2) Parse JSON safely.
   let payload: unknown;
   try {
     payload = await req.json();
   } catch {
-    return invalidEmail();
+    return invalidEmail("Request body is not valid JSON.");
   }
-  if (typeof payload !== "object" || payload === null) return invalidEmail();
+  if (typeof payload !== "object" || payload === null) {
+    return invalidEmail("Request body is not a JSON object.");
+  }
 
   const { email, company } = payload as Record<string, unknown>;
 
@@ -117,7 +179,9 @@ export async function POST(req: Request) {
 
   // 4) Validate the email server-side (mandatory, independent of the client).
   if (typeof email !== "string" || email.length > MAX_FIELD_LENGTH) {
-    return invalidEmail();
+    return invalidEmail(
+      `Field "email" is ${typeof email}, expected a string of at most ${MAX_FIELD_LENGTH} characters.`,
+    );
   }
   const normalizedEmail = email.trim().toLowerCase();
   if (
@@ -125,7 +189,9 @@ export async function POST(req: Request) {
     normalizedEmail.length > MAX_EMAIL_LENGTH ||
     !EMAIL_RE.test(normalizedEmail)
   ) {
-    return invalidEmail();
+    return invalidEmail(
+      `Email failed server-side validation (length=${normalizedEmail.length}).`,
+    );
   }
 
   // 5) Validate server configuration (never expose which piece is missing).
@@ -144,7 +210,15 @@ export async function POST(req: Request) {
     console.error(
       "[newsletter] Missing/invalid Brevo configuration (BREVO_API_KEY, BREVO_LIST_ID, BREVO_DOI_TEMPLATE_ID, BREVO_DOI_REDIRECT_URL).",
     );
-    return subscriptionFailed(500);
+    // Debug reports only *presence/shape*, never the configured values.
+    return subscriptionFailed(
+      500,
+      "Invalid Brevo configuration: " +
+        `apiKey=${apiKey ? "set" : "missing"}, ` +
+        `listId=${Number.isInteger(listId) && listId > 0 ? "ok" : "invalid"}, ` +
+        `templateId=${Number.isInteger(templateId) && templateId > 0 ? "ok" : "invalid"}, ` +
+        `redirectUrl=${redirectionUrl ? "set" : "missing"}.`,
+    );
   }
 
   // 6) Call Brevo's Double-Opt-In endpoint.
@@ -169,11 +243,18 @@ export async function POST(req: Request) {
 
     if (brevoRes.ok) return success();
 
-    // Inspect the error server-side only — never forwarded to the client.
+    // Inspect the error body. Only `code` and `message` are read — the request
+    // payload and the API key never reach a log or a response.
     let brevoCode = "";
+    let brevoMessage = "";
     try {
-      const errorBody = (await brevoRes.json()) as { code?: unknown };
+      const errorBody = (await brevoRes.json()) as {
+        code?: unknown;
+        message?: unknown;
+      };
       if (typeof errorBody?.code === "string") brevoCode = errorBody.code;
+      if (typeof errorBody?.message === "string")
+        brevoMessage = errorBody.message;
     } catch {
       /* non-JSON error body — ignore */
     }
@@ -183,19 +264,28 @@ export async function POST(req: Request) {
       return success();
     }
 
-    if (brevoRes.status === 429) return rateLimited();
-
+    // Safe diagnostic log: debug flag, HTTP status, Brevo code and message only.
     console.error(
-      `[newsletter] Brevo request failed (status=${brevoRes.status}, code=${brevoCode || "unknown"}).`,
+      `[newsletter] Brevo request failed (debugEnabled=${isDebugEnabled()}, status=${brevoRes.status}, code=${brevoCode || "unknown"}, message=${sanitizeDebug(brevoMessage) || "none"}).`,
     );
-    return subscriptionFailed(502);
+
+    const brevoDebug = `Brevo responded ${brevoRes.status} (code=${brevoCode || "unknown"}, message=${brevoMessage || "none"}).`;
+
+    if (brevoRes.status === 429) return rateLimited(brevoDebug);
+
+    return subscriptionFailed(502, brevoDebug);
   } catch (error) {
     const reason =
       error instanceof Error && error.name === "AbortError"
         ? "timeout"
         : "network_error";
-    console.error(`[newsletter] Brevo request error (${reason}).`);
-    return subscriptionFailed(502);
+    console.error(
+      `[newsletter] Brevo request error (debugEnabled=${isDebugEnabled()}, status=none, code=${reason}, message=none).`,
+    );
+    return subscriptionFailed(
+      502,
+      `Brevo request did not complete (${reason}, timeout=${REQUEST_TIMEOUT_MS}ms).`,
+    );
   } finally {
     clearTimeout(timeout);
   }
