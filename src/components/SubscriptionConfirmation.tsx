@@ -50,10 +50,10 @@ export function SubscriptionConfirmation() {
       </span>
       <div className="flex-1">
         <p className="font-display text-sm font-semibold tracking-wide text-ink">
-          Subscription confirmed
+          You are on the waitlist
         </p>
         <p className="mt-1 text-sm text-muted">
-          Welcome to the Galactic Idle Saga journey.
+          Thank you. We will write to you as soon as you can play.
         </p>
       </div>
       <button

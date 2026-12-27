@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { footerLinks } from "@/data/siteContent";
+import { footerLinks, LAUNCH } from "@/data/siteContent";
 import { Wordmark } from "./Wordmark";
 import { CookieSettingsButton } from "./analytics/CookieSettingsButton";
 
@@ -37,7 +37,7 @@ export function Footer() {
       <div className="border-t border-[color:var(--border-cyan)]/40">
         <p className="mx-auto max-w-7xl px-5 py-4 text-center text-xs text-muted sm:px-8">
           © {new Date().getFullYear()} Galactic Idle Saga. All rights reserved. ·
-          Concept &amp; coming-soon page.
+          Coming {LAUNCH}.
         </p>
       </div>
     </footer>

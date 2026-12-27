@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Orbitron, Inter } from "next/font/google";
 import "./globals.css";
+import { LAUNCH } from "@/data/siteContent";
 import { ConsentProvider } from "@/components/analytics/ConsentProvider";
 
 const orbitron = Orbitron({
@@ -20,11 +21,9 @@ const inter = Inter({
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://galacticidlesaga.com";
 
-const description =
-  "A sci-fi idle RPG where you freely build your own space colony, develop extraordinary heroes, and lead powerful teams into strategic battles across the galaxy. Coming soon.";
+const description = `Build your own space colony, collect 32 heroes and dial the gate to unknown worlds. A sci-fi idle RPG coming in ${LAUNCH}. Join the waitlist.`;
 
-const shareDescription =
-  "Build your colony. Forge your heroes. Conquer the galaxy. A sci-fi idle RPG — coming soon.";
+const shareDescription = `Build your colony. Forge your heroes. Conquer the galaxy. Coming ${LAUNCH}: join the waitlist.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -50,10 +49,10 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/images/hero-galactic-idle-saga.png",
-        width: 1672,
-        height: 941,
-        alt: "Galactic Idle Saga — a luminous space colony and a squad of heroes.",
+        url: "/images/share.jpg",
+        width: 1200,
+        height: 630,
+        alt: `Galactic Idle Saga, a sci-fi idle RPG. Coming ${LAUNCH}.`,
       },
     ],
   },
@@ -61,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Galactic Idle Saga",
     description: shareDescription,
-    images: ["/images/hero-galactic-idle-saga.png"],
+    images: ["/images/share.jpg"],
   },
 };
 

@@ -1,35 +1,67 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { LegalPage } from "@/components/LegalPage";
+import { H, LegalPage, Mail, Operator, Phone } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Imprint — Galactic Idle Saga",
-  description: "Imprint / legal notice for the Galactic Idle Saga concept site.",
+  title: "Imprint / Impressum — Galactic Idle Saga",
+  description: "Legal notice for galacticidlesaga.com and the game Galactic Idle Saga.",
+  alternates: { canonical: "/imprint" },
 };
 
 export default function ImprintPage() {
   return (
     <LegalPage title="Imprint">
       <p>
-        Galactic Idle Saga is an in-development sci-fi idle RPG. This concept
-        site presents the vision for the game ahead of launch.
+        This legal notice applies to galacticidlesaga.com and to the game at
+        play.galacticidlesaga.com.
       </p>
-      <h2 className="font-display text-lg font-semibold text-ink">
-        Responsible for content
-      </h2>
+      <H>Service provider</H>
+      <Operator />
+      <H>Contact</H>
       <p>
-        Studio / publisher details will be listed here, including the legal
-        entity, registered address, and contact information required by
-        applicable law.
+        Phone: <Phone />
+        <br />
+        Email: <Mail />
       </p>
-      <h2 className="font-display text-lg font-semibold text-ink">Contact</h2>
+      <H>VAT</H>
       <p>
-        For enquiries, please use the details on the{" "}
-        <Link href="/contact" className="text-cyan hover:text-cyan-strong">
-          contact page
-        </Link>
-        .
+        Small business under section 19 of the German VAT Act (UStG). No VAT is
+        charged.
       </p>
+      <H>Responsible for content under section 18 (2) MStV</H>
+      <p>Dennis Klahn, address as above</p>
+      <H>Consumer dispute resolution</H>
+      <p>
+        We are neither willing nor obliged to take part in dispute resolution
+        proceedings before a consumer arbitration board.
+      </p>
+
+      <section lang="de" className="mt-12 space-y-5 border-t border-[color:var(--border-cyan)] pt-6">
+        <h2 className="font-display text-2xl font-bold text-ink">Impressum</h2>
+        <p>
+          Dieses Impressum gilt für galacticidlesaga.com und für das Spiel unter
+          play.galacticidlesaga.com.
+        </p>
+        <H>Diensteanbieter</H>
+        <Operator country="Deutschland" />
+        <H>Kontakt</H>
+        <p>
+          Telefon: <Phone />
+          <br />
+          E-Mail: <Mail />
+        </p>
+        <H>Umsatzsteuer</H>
+        <p>
+          Als Kleinunternehmer nach § 19 Abs. 1 UStG wird keine Umsatzsteuer
+          berechnet.
+        </p>
+        <H>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</H>
+        <p>Dennis Klahn, Anschrift wie oben</p>
+        <H>Streitbeilegung</H>
+        <p>
+          Wir sind nicht bereit und nicht verpflichtet, an Verfahren vor einer
+          Verbraucherschlichtungsstelle teilzunehmen.
+        </p>
+      </section>
     </LegalPage>
   );
 }

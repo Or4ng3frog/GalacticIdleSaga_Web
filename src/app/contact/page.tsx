@@ -1,32 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LegalPage } from "@/components/LegalPage";
+import { H, LegalPage, Mail, Operator, Phone } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   title: "Contact — Galactic Idle Saga",
-  description: "Get in touch with the Galactic Idle Saga team.",
+  description: "Get in touch about Galactic Idle Saga.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
     <LegalPage title="Contact">
       <p>
-        Have a question about Galactic Idle Saga, or want to follow the
-        development more closely? We&rsquo;d love to hear from you.
+        Questions, feedback or press enquiries about Galactic Idle Saga are
+        welcome. You can write in English or German.
       </p>
-      <h2 className="font-display text-lg font-semibold text-ink">Email</h2>
       <p>
-        A dedicated contact address will be published here. In the meantime, you
-        can register your interest via the{" "}
-        <Link href="/#updates" className="text-cyan hover:text-cyan-strong">
-          early-updates form
+        Email: <Mail />
+        <br />
+        Phone: <Phone />
+      </p>
+      <Operator />
+      <H>Want to know when you can play?</H>
+      <p>
+        <Link href="/#updates" className="text-cyan underline underline-offset-2 hover:text-cyan-strong">
+          Join the waitlist
         </Link>{" "}
-        on the home page.
-      </p>
-      <h2 className="font-display text-lg font-semibold text-ink">Community</h2>
-      <p>
-        Links to the community channels and social accounts will be added as the
-        project grows toward its first playable milestone.
+        and we will email you.
       </p>
     </LegalPage>
   );

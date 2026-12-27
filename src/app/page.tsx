@@ -1,7 +1,7 @@
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { FeatureSection } from "@/components/FeatureSection";
-import { ColonyVision } from "@/components/ColonyVision";
+import { GameShowcase } from "@/components/GameShowcase";
 import { ProgressionSection } from "@/components/ProgressionSection";
 import { RoadmapSection } from "@/components/RoadmapSection";
 import { NewsletterSection } from "@/components/NewsletterSection";
@@ -16,7 +16,7 @@ export default function Home() {
       <main id="main">
         <Hero />
         <FeatureSection />
-        <ColonyVision />
+        <GameShowcase />
         <ProgressionSection />
         <RoadmapSection />
         <NewsletterSection />

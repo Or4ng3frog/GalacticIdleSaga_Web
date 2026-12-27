@@ -2,12 +2,54 @@ import Link from "next/link";
 import { Wordmark } from "./Wordmark";
 import { Footer } from "./Footer";
 
+/** Heading inside a legal text. */
+export function H({ id, children }: { id?: string; children: React.ReactNode }) {
+  return (
+    <h2 id={id} className="scroll-mt-24 pt-4 font-display text-lg font-semibold text-ink">
+      {children}
+    </h2>
+  );
+}
+
+/** Address block, identical on every page. */
+export function Operator({ country = "Germany" }: { country?: string }) {
+  return (
+    <address className="not-italic">
+      Klahn Consulting
+      <br />
+      Dennis Klahn
+      <br />
+      Theresenstraße 36
+      <br />
+      28203 Bremen
+      <br />
+      {country}
+    </address>
+  );
+}
+
+export const MAIL = "info@klahn-consulting.de";
+export function Mail() {
+  return (
+    <a href={`mailto:${MAIL}`} className="text-cyan hover:text-cyan-strong">
+      {MAIL}
+    </a>
+  );
+}
+export function Phone() {
+  return (
+    <a href="tel:+4915150775565" className="whitespace-nowrap text-cyan hover:text-cyan-strong">
+      +49 151 50775565
+    </a>
+  );
+}
+
 type LegalPageProps = {
   title: string;
   children: React.ReactNode;
 };
 
-/** Simple, clearly-marked placeholder layout for the sub-pages. */
+/** Shared layout for imprint, privacy and contact. */
 export function LegalPage({ title, children }: LegalPageProps) {
   return (
     <>
@@ -36,10 +78,6 @@ export function LegalPage({ title, children }: LegalPageProps) {
         />
 
         <div className="mt-8 space-y-5 text-base leading-relaxed text-ink-soft">
-          <p className="rounded-md border border-[color:var(--border-cyan)] bg-[color:var(--color-panel)]/50 px-4 py-3 text-sm text-muted">
-            This is a placeholder page for the pre-launch concept site. Final
-            content will be added before release.
-          </p>
           {children}
         </div>
 

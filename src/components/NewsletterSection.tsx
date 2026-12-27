@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import Link from "next/link";
 import { newsletter } from "@/data/siteContent";
 import { AnalyticsEvent, trackEvent } from "@/lib/analytics";
 
@@ -201,6 +202,16 @@ export function NewsletterSection() {
             {isLoading ? "Sending…" : newsletter.cta}
           </button>
         </form>
+
+        <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-muted">
+          By joining you agree to receive emails about the development and
+          launch of Galactic Idle Saga. You can unsubscribe at any time. For
+          ages 16 and over. Details in our{" "}
+          <Link href="/privacy" className="text-cyan underline underline-offset-2 hover:text-cyan-strong">
+            privacy policy
+          </Link>
+          .
+        </p>
 
         {/* Accessible live status message */}
         <p

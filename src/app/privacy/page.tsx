@@ -1,109 +1,298 @@
 import type { Metadata } from "next";
-import { LegalPage } from "@/components/LegalPage";
+import { H, LegalPage, Mail, Operator, Phone } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Privacy — Galactic Idle Saga",
-  description: "Privacy information for the Galactic Idle Saga concept site.",
+  title: "Privacy / Datenschutz — Galactic Idle Saga",
+  description:
+    "How galacticidlesaga.com and the game Galactic Idle Saga handle personal data.",
+  alternates: { canonical: "/privacy" },
 };
+
+const link = "text-cyan underline underline-offset-2 hover:text-cyan-strong";
+const list = "list-disc space-y-2 pl-5";
+
+function Authority() {
+  return (
+    <address className="not-italic">
+      Der Landesbeauftragte für Datenschutz und Informationsfreiheit der Freien
+      Hansestadt Bremen
+      <br />
+      Georgstraße 122-124, 27570 Bremerhaven
+      <br />
+      <a href="mailto:office@datenschutz.bremen.de" className={link}>
+        office@datenschutz.bremen.de
+      </a>
+    </address>
+  );
+}
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy">
+    <LegalPage title="Privacy policy">
       <p>
-        We take your privacy seriously. This concept site is intentionally
-        lightweight. No analytics or third-party tracking runs unless you
-        explicitly opt in.
+        This policy covers galacticidlesaga.com and the game at
+        play.galacticidlesaga.com.{" "}
+        <a href="#de" lang="de" className={link}>
+          Zur deutschen Fassung
+        </a>
       </p>
-      <h2 className="font-display text-lg font-semibold text-ink">
-        Newsletter sign-up
-      </h2>
+
+      <H>1. Controller</H>
+      <Operator />
       <p>
-        When you submit your email address through the &ldquo;Get Early
-        Updates&rdquo; form, we use a{" "}
-        <strong className="text-ink-soft">Double-Opt-In</strong> process to
-        register you for our newsletter.
+        Email: <Mail />, phone: <Phone />
       </p>
-      <ul className="list-disc space-y-2 pl-5 text-ink-soft">
+
+      <H>2. Hosting and server logs</H>
+      <p>
+        Both sites are hosted by Vercel Inc., 440 N Barranca Avenue #4133,
+        Covina, CA 91723, USA. When you open a page, Vercel processes your IP
+        address, the time, the requested file, the referring page and details of
+        your browser and operating system. This is technically necessary to
+        deliver the site and keep it secure. The legal basis is our legitimate
+        interest in a stable and secure service (Art. 6 (1) (f) GDPR). Logs are
+        deleted as soon as they are no longer needed for this purpose. Fonts are
+        delivered from our own site.
+      </p>
+
+      <H>3. Waitlist</H>
+      <p>
+        If you join the waitlist, we use your email address to tell you about
+        the development and launch of Galactic Idle Saga. The waitlist is for
+        people aged 16 and over.
+      </p>
+      <ul className={list}>
         <li>
-          Your email address is sent to{" "}
-          <strong className="text-ink-soft">Brevo</strong>, our email/newsletter
-          service provider, which handles delivery of newsletter emails.
+          We use double opt-in: you first receive an email with a confirmation
+          link. Only after you click it do we add you to the waitlist.
         </li>
         <li>
-          Your address is first stored only in a{" "}
-          <strong className="text-ink-soft">
-            temporary confirmation list
-          </strong>{" "}
-          at Brevo. It is not part of our newsletter list at this point.
+          We store your email address and the times of your sign-up and
+          confirmation, so we can prove your consent.
         </li>
         <li>
-          An automated workflow at Brevo then sends you a confirmation email.
+          Emails are sent through Brevo (Sendinblue SAS, 17 rue Salneuve, 75017
+          Paris, France), which processes the data on our behalf.
         </li>
         <li>
-          Only after you click the confirmation link is your address moved to
-          the final newsletter list and removed from the temporary confirmation
-          list — so no one can subscribe your address without access to your
-          inbox.
+          The legal basis is your consent (Art. 6 (1) (a) GDPR). You can withdraw
+          it at any time with the link in every email or by writing to us. This
+          does not affect processing that took place before.
         </li>
         <li>
-          If you do not confirm, your address stays in the temporary list and{" "}
-          <strong className="text-ink-soft">
-            never receives newsletter campaigns
-          </strong>
-          .
-        </li>
-        <li>
-          You can unsubscribe at any time using the unsubscribe link included in
-          every newsletter email.
+          We keep your address until you unsubscribe or the waitlist is no longer
+          needed. Unconfirmed addresses are deleted after three months at the
+          latest.
         </li>
       </ul>
-      <p className="rounded-md border border-[color:var(--border-cyan)] bg-[color:var(--color-panel)]/50 px-4 py-3 text-sm text-muted">
-        <strong className="text-ink-soft">TODO (legal):</strong> The controller
-        identity, legal basis, Brevo data-processing agreement, and any
-        international-transfer disclosures still require review and finalization
-        with qualified legal advice before production launch. This also includes
-        the <strong className="text-ink-soft">retention and deletion period
-        for unconfirmed addresses</strong> held in the temporary confirmation
-        list, which is not yet defined.
-      </p>
-      <h2 className="font-display text-lg font-semibold text-ink">
-        Analytics &amp; cookies
-      </h2>
+
+      <H>4. Google Analytics</H>
       <p>
-        This site may use <strong className="text-ink-soft">Google Analytics 4</strong>{" "}
-        to understand how the page is used so we can improve it. Analytics are{" "}
-        <strong className="text-ink-soft">off by default</strong> and only load
-        after you actively choose &ldquo;Accept Analytics&rdquo; in the consent
-        banner.
+        Only if you agree in the banner do we load Google Analytics 4 on
+        galacticidlesaga.com, a service of Google Ireland Limited, Gordon House,
+        Barrow Street, Dublin 4, Ireland. It sets cookies and records which pages
+        you visit, what you click, your approximate region, your device and how
+        you reached us. We use this to improve the site and to see which
+        advertising works.
       </p>
-      <ul className="list-disc space-y-2 pl-5 text-ink-soft">
+      <p>
+        The legal basis is your consent (section 25 (1) TDDDG and Art. 6 (1) (a)
+        GDPR). You can change your choice at any time with the Cookie Settings
+        link in the footer. Google deletes user-level data after 14 months at the
+        latest. If you decline, Google Analytics is not loaded.
+      </p>
+
+      <H>5. Storage on your device</H>
+      <p>
+        We store your analytics choice in your browser (local storage, entry
+        gis_analytics_consent). This is strictly necessary to respect your choice
+        (section 25 (2) no. 2 TDDDG).
+      </p>
+
+      <H>6. The game at play.galacticidlesaga.com</H>
+      <ul className={list}>
+        <li>You can play without an account, a name or an email address.</li>
         <li>
-          If you decline, no Google Analytics scripts are loaded and no analytics
-          cookies are set.
+          Your progress, settings and playtime are stored only in your browser,
+          because the game cannot save without them (section 25 (2) no. 2 TDDDG).
+          They are not sent to us. You can delete them in the game menu with
+          Start over or by clearing your browser data.
         </li>
+        <li>The game contains no analytics and no advertising.</li>
         <li>
-          When enabled, Google Analytics loads with IP anonymization and may set
-          its own cookies to measure usage. Data is processed by Google.
-        </li>
-        <li>
-          Your choice is stored locally on your device only (a{" "}
-          <code className="text-cyan">localStorage</code> value named{" "}
-          <code className="text-cyan">gis_analytics_consent</code>) — it is not a
-          tracking cookie.
-        </li>
-        <li>
-          You can change your decision at any time via the{" "}
-          <strong className="text-ink-soft">Cookie Settings</strong> link in the
-          footer.
+          The feedback form only prepares a text on your device. We receive it
+          only if you send it to us yourself. We then use it to improve the game
+          (Art. 6 (1) (f) GDPR).
         </li>
       </ul>
-      <p className="rounded-md border border-[color:var(--border-cyan)] bg-[color:var(--color-panel)]/50 px-4 py-3 text-sm text-muted">
-        <strong className="text-ink-soft">TODO (legal):</strong> This section
-        describes the technical behavior accurately, but the full legal wording
-        (controller details, legal basis, retention periods, Google data-processing
-        and international-transfer disclosures) still needs to be finalized with
-        qualified legal advice before production launch.
+
+      <H>7. Contacting us</H>
+      <p>
+        If you write to us or call, we use your details to answer you (Art. 6 (1)
+        (b) or (f) GDPR) and delete them once the matter is closed, unless the
+        law requires us to keep them.
       </p>
+
+      <H>8. Transfers outside the EU</H>
+      <p>
+        Vercel and Google may process data in the USA. These transfers rely on
+        the EU-US Data Privacy Framework where the company is certified, and
+        otherwise on the standard contractual clauses of the European Commission.
+      </p>
+
+      <H>9. Your rights</H>
+      <p>
+        You have the right to access, correction, deletion, restriction of
+        processing and data portability. You can object to processing that is
+        based on our legitimate interests, and you can withdraw consent at any
+        time. An email to <Mail /> is enough. You can also complain to a data
+        protection authority, for example the one responsible for us:
+      </p>
+      <Authority />
+      <p>
+        You are not obliged to give us any data, and we do not use automated
+        decision-making.
+      </p>
+      <p className="text-sm text-muted">Last updated: December 2026</p>
+
+      <section
+        id="de"
+        lang="de"
+        className="mt-12 scroll-mt-20 space-y-5 border-t border-[color:var(--border-cyan)] pt-6"
+      >
+        <h2 className="font-display text-2xl font-bold text-ink">
+          Datenschutzerklärung
+        </h2>
+        <p>
+          Diese Erklärung gilt für galacticidlesaga.com und für das Spiel unter
+          play.galacticidlesaga.com.
+        </p>
+
+        <H>1. Verantwortlicher</H>
+        <Operator country="Deutschland" />
+        <p>
+          E-Mail: <Mail />, Telefon: <Phone />
+        </p>
+
+        <H>2. Hosting und Server-Protokolle</H>
+        <p>
+          Beide Seiten werden von der Vercel Inc., 440 N Barranca Avenue #4133,
+          Covina, CA 91723, USA, bereitgestellt. Beim Aufruf verarbeitet Vercel
+          deine IP-Adresse, den Zeitpunkt, die abgerufene Datei, die zuvor
+          besuchte Seite sowie Angaben zu Browser und Betriebssystem. Das ist
+          technisch nötig, um die Seite auszuliefern und zu schützen.
+          Rechtsgrundlage ist unser berechtigtes Interesse an einem stabilen und
+          sicheren Angebot (Art. 6 Abs. 1 lit. f DSGVO). Protokolle werden
+          gelöscht, sobald sie dafür nicht mehr gebraucht werden. Schriften laden
+          wir von unserer eigenen Seite.
+        </p>
+
+        <H>3. Warteliste</H>
+        <p>
+          Wenn du dich in die Warteliste einträgst, nutzen wir deine
+          E-Mail-Adresse, um dich über Entwicklung und Start von Galactic Idle
+          Saga zu informieren. Die Warteliste richtet sich an Personen ab 16
+          Jahren.
+        </p>
+        <ul className={list}>
+          <li>
+            Wir verwenden das Double-Opt-in-Verfahren: Du erhältst zuerst eine
+            E-Mail mit einem Bestätigungslink. Erst nach dem Klick nehmen wir
+            dich in die Warteliste auf.
+          </li>
+          <li>
+            Wir speichern deine E-Mail-Adresse sowie die Zeitpunkte von Anmeldung
+            und Bestätigung, um deine Einwilligung nachweisen zu können.
+          </li>
+          <li>
+            Der Versand läuft über Brevo (Sendinblue SAS, 17 rue Salneuve, 75017
+            Paris, Frankreich). Brevo verarbeitet die Daten in unserem Auftrag.
+          </li>
+          <li>
+            Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).
+            Du kannst sie jederzeit über den Link in jeder E-Mail oder per
+            Nachricht an uns widerrufen. Die Verarbeitung bis zum Widerruf bleibt
+            rechtmäßig.
+          </li>
+          <li>
+            Wir speichern deine Adresse, bis du dich abmeldest oder die Warteliste
+            nicht mehr gebraucht wird. Nicht bestätigte Adressen löschen wir
+            spätestens nach drei Monaten.
+          </li>
+        </ul>
+
+        <H>4. Google Analytics</H>
+        <p>
+          Nur wenn du im Hinweisfenster zustimmst, laden wir auf
+          galacticidlesaga.com Google Analytics 4, einen Dienst der Google
+          Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Der
+          Dienst setzt Cookies und erfasst besuchte Seiten, Klicks, deine
+          ungefähre Region, dein Gerät und wie du zu uns gekommen bist. So
+          verbessern wir die Seite und sehen, welche Werbung wirkt.
+        </p>
+        <p>
+          Rechtsgrundlage ist deine Einwilligung (§ 25 Abs. 1 TDDDG und Art. 6
+          Abs. 1 lit. a DSGVO). Du kannst deine Wahl jederzeit unter „Cookie
+          Settings“ am Seitenende ändern. Nutzerbezogene Daten löscht Google
+          spätestens nach 14 Monaten. Lehnst du ab, wird Google Analytics nicht
+          geladen.
+        </p>
+
+        <H>5. Speicherung auf deinem Gerät</H>
+        <p>
+          Deine Entscheidung zu Google Analytics speichern wir in deinem Browser
+          (Local Storage, Eintrag gis_analytics_consent). Das ist unbedingt
+          erforderlich, um deine Wahl zu beachten (§ 25 Abs. 2 Nr. 2 TDDDG).
+        </p>
+
+        <H>6. Das Spiel unter play.galacticidlesaga.com</H>
+        <ul className={list}>
+          <li>Du kannst ohne Konto, Namen und E-Mail-Adresse spielen.</li>
+          <li>
+            Spielstand, Einstellungen und Spielzeit werden nur in deinem Browser
+            gespeichert, weil das Spiel sonst nicht speichern kann (§ 25 Abs. 2
+            Nr. 2 TDDDG). Sie werden nicht an uns übertragen. Du löschst sie im
+            Spielmenü mit „Start over“ oder über die Browserdaten.
+          </li>
+          <li>Das Spiel enthält keine Analyse-Dienste und keine Werbung.</li>
+          <li>
+            Das Feedback-Formular bereitet nur einen Text auf deinem Gerät vor.
+            Wir erhalten ihn erst, wenn du ihn uns selbst schickst. Wir nutzen
+            ihn dann, um das Spiel zu verbessern (Art. 6 Abs. 1 lit. f DSGVO).
+          </li>
+        </ul>
+
+        <H>7. Kontakt</H>
+        <p>
+          Wenn du uns schreibst oder anrufst, nutzen wir deine Angaben, um dir zu
+          antworten (Art. 6 Abs. 1 lit. b oder f DSGVO). Wir löschen sie, wenn
+          dein Anliegen erledigt ist und keine gesetzliche Aufbewahrungspflicht
+          besteht.
+        </p>
+
+        <H>8. Übermittlung in Länder außerhalb der EU</H>
+        <p>
+          Vercel und Google können Daten in den USA verarbeiten. Grundlage ist
+          das EU-US Data Privacy Framework, soweit das Unternehmen zertifiziert
+          ist, andernfalls die Standardvertragsklauseln der EU-Kommission.
+        </p>
+
+        <H>9. Deine Rechte</H>
+        <p>
+          Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung
+          der Verarbeitung und Datenübertragbarkeit. Du kannst einer Verarbeitung
+          widersprechen, die auf unseren berechtigten Interessen beruht, und
+          Einwilligungen jederzeit widerrufen. Eine E-Mail an <Mail /> genügt.
+          Außerdem kannst du dich bei einer Datenschutzbehörde beschweren, zum
+          Beispiel bei der für uns zuständigen:
+        </p>
+        <Authority />
+        <p>
+          Du bist nicht verpflichtet, uns Daten zu geben. Eine automatisierte
+          Entscheidungsfindung findet nicht statt.
+        </p>
+        <p className="text-sm text-muted">Stand: Dezember 2026</p>
+      </section>
     </LegalPage>
   );
 }
