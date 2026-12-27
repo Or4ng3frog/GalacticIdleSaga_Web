@@ -1,0 +1,322 @@
+{
+ "project": "galactic-idle-saga",
+ "id": "start",
+ "title": "Startkampagne",
+ "language": "en",
+ "timezone": "Europe/Berlin",
+ "profile": {
+  "mode": "add",
+  "domain": "https://galacticidlesaga.com",
+  "category": "Games",
+  "stage": "marketing",
+  "priority": 2,
+  "channels": [
+   "Instagram",
+   "TikTok"
+  ],
+  "brand_voice": "English. Confident, dry humour, short sentences. Shows the game instead of praising it.",
+  "focus": "Sci-fi idle RPG, launch planned for 2027. Goal: waitlist sign-ups at galacticidlesaga.com.",
+  "checklist": [
+   {
+    "label": "Konten auf Instagram und TikTok anlegen (Vorschlag: galacticidlesaga)",
+    "done": false
+   },
+   {
+    "label": "Profilbild und Profiltexte aus galacticidlesaga.com/social/profil/ übernehmen",
+    "done": false
+   },
+   {
+    "label": "Website im Profil verlinken: https://galacticidlesaga.com",
+    "done": false
+   },
+   {
+    "label": "Impressum im Profil verlinken: https://galacticidlesaga.com/imprint",
+    "done": false
+   },
+   {
+    "label": "Beide Kanäle in Postiz verbinden und unter Accounts zuordnen",
+    "done": false
+   },
+   {
+    "label": "Warteliste selbst testen: eintragen, Mail bestätigen, Eintrag in Brevo prüfen",
+    "done": false
+   }
+  ]
+ },
+ "posts": [
+  {
+   "id": "gate",
+   "topic": "What if one gate led to 95,040 worlds?",
+   "day": 0,
+   "time": "18:00",
+   "ai": false,
+   "media": [
+    {
+     "url": "https://galacticidlesaga.com/social/start/reel-gate.mp4",
+     "type": "video",
+     "alt": "Gameplay: a crystal gate lights up, then worlds, battles and the colony"
+    }
+   ],
+   "cover": "https://galacticidlesaga.com/social/start/cover-gate.jpg",
+   "copy": {
+    "Instagram": "What if one gate led to 95,040 worlds?\n\nThis is Galactic Idle Saga, a sci-fi idle RPG. You build a colony, put together a team of ten heroes and find out what is waiting on the other side.\n\nEverything in this video is real gameplay from the current build.\n\nLaunching in 2027. The waitlist is linked in the bio.\n\n#idlegame #indiegame #scifi #gamedev",
+    "TikTok": "What if one gate led to 95,040 worlds?\n\nThis is Galactic Idle Saga, a sci-fi idle RPG. You build a colony, put together a team of ten heroes and find out what is waiting on the other side.\n\nEverything in this video is real gameplay from the current build.\n\nLaunching in 2027. Waitlist: galacticidlesaga.com\n\n#idlegame #indiegame #scifi #gamedev"
+   }
+  },
+  {
+   "id": "factions",
+   "topic": "Five factions. Which one is yours?",
+   "day": 2,
+   "time": "18:00",
+   "ai": false,
+   "media": [
+    {
+     "url": "https://galacticidlesaga.com/social/start/fac-1.jpg",
+     "type": "image",
+     "alt": "Five heroes from five factions: Five factions. Which one is yours?"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/fac-2.jpg",
+     "type": "image",
+     "alt": "Nexus Guard: Keepers of the old cores"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/fac-3.jpg",
+     "type": "image",
+     "alt": "Iron Union: Miners and engineers"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/fac-4.jpg",
+     "type": "image",
+     "alt": "Freeport: Mercenaries without a home port"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/fac-5.jpg",
+     "type": "image",
+     "alt": "Star Order: Temples beyond the charts"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/fac-6.jpg",
+     "type": "image",
+     "alt": "Shadow Conclave: What gets decided in the dark"
+    }
+   ],
+   "copy": {
+    "Instagram": "Five factions. Which one is yours?\n\n1. Nexus Guard: shields and stubbornness\n2. Iron Union: if it jams, they hit it\n3. Freeport: fast hands, no paperwork\n4. Star Order: calm voices, falling comets\n5. Shadow Conclave: best not to ask\n\nTell us your pick in the comments.\n\nLaunching in 2027. The waitlist is linked in the bio.\n\n#idlegame #indiegame #characterdesign #scifi",
+    "TikTok": "Five factions. Which one is yours?\n\n1. Nexus Guard: shields and stubbornness\n2. Iron Union: if it jams, they hit it\n3. Freeport: fast hands, no paperwork\n4. Star Order: calm voices, falling comets\n5. Shadow Conclave: best not to ask\n\nTell us your pick in the comments.\n\nLaunching in 2027. Waitlist: galacticidlesaga.com\n\n#idlegame #indiegame #characterdesign #scifi"
+   }
+  },
+  {
+   "id": "interrupt",
+   "topic": "The boss is charging. Don’t just watch.",
+   "day": 4,
+   "time": "18:00",
+   "ai": false,
+   "media": [
+    {
+     "url": "https://galacticidlesaga.com/social/start/reel-interrupt.mp4",
+     "type": "video",
+     "alt": "Gameplay: a team of ten interrupts the Sphinx before its big attack lands"
+    }
+   ],
+   "cover": "https://galacticidlesaga.com/social/start/cover-interrupt.jpg",
+   "copy": {
+    "Instagram": "The boss is charging. Don’t just watch.\n\nWhen a guardian winds up its big attack, seals appear next to its name. Every ultimate you fire breaks one. Break them all in time and the attack is cancelled and the guardian is stunned.\n\nYou can leave ultimates on auto. For bosses like Azhar, you may want your thumbs.\n\nLaunching in 2027. The waitlist is linked in the bio.\n\n#idlegame #bossfight #indiegame #mobilegame",
+    "TikTok": "The boss is charging. Don’t just watch.\n\nWhen a guardian winds up its big attack, seals appear next to its name. Every ultimate you fire breaks one. Break them all in time and the attack is cancelled and the guardian is stunned.\n\nYou can leave ultimates on auto. For bosses like Azhar, you may want your thumbs.\n\nLaunching in 2027. Waitlist: galacticidlesaga.com\n\n#idlegame #bossfight #indiegame #mobilegame"
+   }
+  },
+  {
+   "id": "sleep",
+   "topic": "You slept eight hours. The colony didn’t.",
+   "day": 6,
+   "time": "18:00",
+   "ai": false,
+   "media": [
+    {
+     "url": "https://galacticidlesaga.com/social/start/sleep-1.jpg",
+     "type": "image",
+     "alt": "Screenshot of the game: after eight hours away the colony has collected alloy and credits"
+    }
+   ],
+   "copy": {
+    "Instagram": "You slept eight hours. The colony didn’t.\n\nWhile you are away, your plants keep producing and your patrol keeps collecting loot. Buildings that were under construction get finished, too.\n\nBe honest: how often do you check an idle game per day?\n\nLaunching in 2027. The waitlist is linked in the bio.\n\n#idlegame #incrementalgames #indiegame #mobilegame",
+    "TikTok": "You slept eight hours. The colony didn’t.\n\nWhile you are away, your plants keep producing and your patrol keeps collecting loot. Buildings that were under construction get finished, too.\n\nBe honest: how often do you check an idle game per day?\n\nLaunching in 2027. Waitlist: galacticidlesaga.com\n\n#idlegame #incrementalgames #indiegame #mobilegame"
+   }
+  },
+  {
+   "id": "crew",
+   "topic": "32 heroes. Meet five of them.",
+   "day": 8,
+   "time": "18:00",
+   "ai": false,
+   "media": [
+    {
+     "url": "https://galacticidlesaga.com/social/start/crew-1.jpg",
+     "type": "image",
+     "alt": "Goran, PAX and Caelis: 32 heroes. Meet five of them"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/crew-2.jpg",
+     "type": "image",
+     "alt": "Nerezza Vale, Shadow Conclave specialist"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/crew-3.jpg",
+     "type": "image",
+     "alt": "PAX, Iron Union support"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/crew-4.jpg",
+     "type": "image",
+     "alt": "Yuna Shiro, Star Order striker"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/crew-5.jpg",
+     "type": "image",
+     "alt": "Goran Vahl, Freeport vanguard"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/crew-6.jpg",
+     "type": "image",
+     "alt": "K-7, Nexus Guard vanguard"
+    }
+   ],
+   "copy": {
+    "Instagram": "32 heroes. Meet five of them.\n\nNerezza brings the scythe. PAX brings contingency plan P, and nobody knows what happened to plan A. Yuna has the hardest single hit in the game. Goran shakes the whole battlefield. K-7 simply does not move.\n\nWho gets the first spot in your team?\n\nLaunching in 2027. The waitlist is linked in the bio.\n\n#characterdesign #idlegame #indiegame #scifi",
+    "TikTok": "32 heroes. Meet five of them.\n\nNerezza brings the scythe. PAX brings contingency plan P, and nobody knows what happened to plan A. Yuna has the hardest single hit in the game. Goran shakes the whole battlefield. K-7 simply does not move.\n\nWho gets the first spot in your team?\n\nLaunching in 2027. Waitlist: galacticidlesaga.com\n\n#characterdesign #idlegame #indiegame #scifi"
+   }
+  },
+  {
+   "id": "codes",
+   "topic": "95,040 gate codes, the same for every player",
+   "day": 10,
+   "time": "18:00",
+   "ai": false,
+   "media": [
+    {
+     "url": "https://galacticidlesaga.com/social/start/reel-codes.mp4",
+     "type": "video",
+     "alt": "Gameplay: three different five-glyph codes open three different worlds"
+    }
+   ],
+   "cover": "https://galacticidlesaga.com/social/start/cover-codes.jpg",
+   "copy": {
+    "Instagram": "Five glyphs open a gate. Another code, another world.\n\nThere are 95,040 codes, and each one leads to the same world for every player. So if you find a good one, you can share it.\n\nThe first code in this video: Summit, Spark, Rhombus, Boat, Wave. Write it down. It will work.\n\nLaunching in 2027. The waitlist is linked in the bio.\n\n#idlegame #scifi #indiegame #exploration",
+    "TikTok": "Five glyphs open a gate. Another code, another world.\n\nThere are 95,040 codes, and each one leads to the same world for every player. So if you find a good one, you can share it.\n\nThe first code in this video: Summit, Spark, Rhombus, Boat, Wave. Write it down. It will work.\n\nLaunching in 2027. Waitlist: galacticidlesaga.com\n\n#idlegame #scifi #indiegame #exploration"
+   }
+  },
+  {
+   "id": "worlds",
+   "topic": "Ten planets. Ten guardians.",
+   "day": 13,
+   "time": "18:00",
+   "ai": false,
+   "media": [
+    {
+     "url": "https://galacticidlesaga.com/social/start/worlds-1.jpg",
+     "type": "image",
+     "alt": "Ten planets: Ten planets. Ten guardians."
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/worlds-2.jpg",
+     "type": "image",
+     "alt": "Kryorax, the Ice Wyrm"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/worlds-3.jpg",
+     "type": "image",
+     "alt": "Azhar, the Sphinx"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/worlds-4.jpg",
+     "type": "image",
+     "alt": "Ondra, the Leviathan"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/worlds-5.jpg",
+     "type": "image",
+     "alt": "Ignara, Queen of the Forge"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/worlds-6.jpg",
+     "type": "image",
+     "alt": "Tempestrix, the Thunder Roc"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/worlds-7.jpg",
+     "type": "image",
+     "alt": "Silhouette of the tenth guardian: And number ten?"
+    }
+   ],
+   "copy": {
+    "Instagram": "Ten planets. Ten guardians. One hundred stages between you and the last one.\n\nWe are showing you five of them. Number ten stays in the dark for now. All we can say: seven broken seals, one open cell.\n\nWhich one would you rather not meet?\n\nLaunching in 2027. The waitlist is linked in the bio.\n\n#bossdesign #idlegame #indiegame #scifi",
+    "TikTok": "Ten planets. Ten guardians. One hundred stages between you and the last one.\n\nWe are showing you five of them. Number ten stays in the dark for now. All we can say: seven broken seals, one open cell.\n\nWhich one would you rather not meet?\n\nLaunching in 2027. Waitlist: galacticidlesaga.com\n\n#bossdesign #idlegame #indiegame #scifi"
+   }
+  },
+  {
+   "id": "colony",
+   "topic": "It starts with one core",
+   "day": 15,
+   "time": "18:00",
+   "ai": false,
+   "media": [
+    {
+     "url": "https://galacticidlesaga.com/social/start/reel-colony.mp4",
+     "type": "video",
+     "alt": "Time-lapse: a single core grows into a colony with around twenty buildings"
+    }
+   ],
+   "cover": "https://galacticidlesaga.com/social/start/cover-colony.jpg",
+   "copy": {
+    "Instagram": "It starts with one core.\n\nThis is a time-lapse of a colony in the game. In reality it grows over days and weeks. You decide where everything goes, and the ground gets bigger with every step of the Nexus Core.\n\nNeat rows or beautiful chaos?\n\nLaunching in 2027. The waitlist is linked in the bio.\n\n#basebuilding #idlegame #indiegame #scifi",
+    "TikTok": "It starts with one core.\n\nThis is a time-lapse of a colony in the game. In reality it grows over days and weeks. You decide where everything goes, and the ground gets bigger with every step of the Nexus Core.\n\nNeat rows or beautiful chaos?\n\nLaunching in 2027. Waitlist: galacticidlesaga.com\n\n#basebuilding #idlegame #indiegame #scifi"
+   }
+  },
+  {
+   "id": "status",
+   "topic": "Where the game really is right now",
+   "day": 17,
+   "time": "18:00",
+   "ai": false,
+   "media": [
+    {
+     "url": "https://galacticidlesaga.com/social/start/now-1.jpg",
+     "type": "image",
+     "alt": "Screenshot of the colony: Where the game really is right now"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/now-2.jpg",
+     "type": "image",
+     "alt": "Playable today: colony, 32 heroes, 100 campaign stages, 95,040 gate codes, offline progress"
+    },
+    {
+     "url": "https://galacticidlesaga.com/social/start/now-3.jpg",
+     "type": "image",
+     "alt": "Still missing: apps, accounts, balancing with real players, an arena"
+    }
+   ],
+   "copy": {
+    "Instagram": "Where the game really is right now.\n\nPlayable today: the colony, 32 heroes, 100 campaign stages, the gate codes and offline progress.\n\nStill missing: the apps for iPhone and Android, accounts, and a lot of balancing with real players. An arena will come later.\n\nWe would rather show you this than promise a date we can’t keep. What should we show next?\n\nLaunching in 2027. The waitlist is linked in the bio.\n\n#gamedev #indiedev #idlegame #indiegame",
+    "TikTok": "Where the game really is right now.\n\nPlayable today: the colony, 32 heroes, 100 campaign stages, the gate codes and offline progress.\n\nStill missing: the apps for iPhone and Android, accounts, and a lot of balancing with real players. An arena will come later.\n\nWe would rather show you this than promise a date we can’t keep. What should we show next?\n\nLaunching in 2027. Waitlist: galacticidlesaga.com\n\n#gamedev #indiedev #idlegame #indiegame"
+   }
+  },
+  {
+   "id": "waitlist",
+   "topic": "Launching in 2027. Join the waitlist.",
+   "day": 20,
+   "time": "18:00",
+   "ai": false,
+   "media": [
+    {
+     "url": "https://galacticidlesaga.com/social/start/wait-1.jpg",
+     "type": "image",
+     "alt": "The colony in space with the logo: Launching in 2027. Join the waitlist"
+    }
+   ],
+   "copy": {
+    "Instagram": "Galactic Idle Saga launches in 2027.\n\nIf you want to know when it starts, put your name on the waitlist. You confirm your address once, and you can unsubscribe at any time.\n\nLaunching in 2027. The waitlist is linked in the bio.\n\n#idlegame #indiegame #scifi #comingsoon",
+    "TikTok": "Galactic Idle Saga launches in 2027.\n\nIf you want to know when it starts, put your name on the waitlist. You confirm your address once, and you can unsubscribe at any time.\n\nLaunching in 2027. Waitlist: galacticidlesaga.com\n\n#idlegame #indiegame #scifi #comingsoon"
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "project": "galactic-idle-saga",
+ "packages": [
+  {
+   "id": "start",
+   "title": "Startkampagne",
+   "url": "https://galacticidlesaga.com/social/start/paket.json"
+  }
+ ]
+}
