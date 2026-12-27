@@ -126,9 +126,28 @@
    }
   },
   {
+   "id": "core",
+   "topic": "Break the guards, then the core",
+   "day": 6,
+   "time": "18:00",
+   "ai": false,
+   "media": [
+    {
+     "url": "https://galacticidlesaga.com/social/start/reel-core.mp4",
+     "type": "video",
+     "alt": "Gameplay: a team wears down the guards, the shield of the Rift Core breaks and the core explodes"
+    }
+   ],
+   "cover": "https://galacticidlesaga.com/social/start/cover-core.jpg",
+   "copy": {
+    "Instagram": "This is a Rift Core.\n\nAs long as its guards are standing strong, nothing gets through the shield. Wear them down and it breaks, and then your whole team goes for the core. When it falls, the battle is won, no matter who is still standing.\n\nFive planets, five very different cores. This one grew by itself.\n\nLaunching in 2027. The waitlist is linked in the bio.\n\n#idlegame #indiegame #scifi #bossfight",
+    "TikTok": "This is a Rift Core.\n\nAs long as its guards are standing strong, nothing gets through the shield. Wear them down and it breaks, and then your whole team goes for the core. When it falls, the battle is won, no matter who is still standing.\n\nFive planets, five very different cores. This one grew by itself.\n\nLaunching in 2027. Waitlist: galacticidlesaga.com\n\n#idlegame #indiegame #scifi #bossfight"
+   }
+  },
+  {
    "id": "sleep",
    "topic": "You slept eight hours. The colony didn’t.",
-   "day": 6,
+   "day": 8,
    "time": "18:00",
    "ai": false,
    "media": [
@@ -146,7 +165,7 @@
   {
    "id": "crew",
    "topic": "32 heroes. Meet five of them.",
-   "day": 8,
+   "day": 10,
    "time": "18:00",
    "ai": false,
    "media": [
@@ -189,7 +208,7 @@
   {
    "id": "codes",
    "topic": "95,040 gate codes, the same for every player",
-   "day": 10,
+   "day": 12,
    "time": "18:00",
    "ai": false,
    "media": [
@@ -208,7 +227,7 @@
   {
    "id": "worlds",
    "topic": "Ten planets. Ten guardians.",
-   "day": 13,
+   "day": 15,
    "time": "18:00",
    "ai": false,
    "media": [
@@ -256,7 +275,7 @@
   {
    "id": "colony",
    "topic": "It starts with one core",
-   "day": 15,
+   "day": 17,
    "time": "18:00",
    "ai": false,
    "media": [
@@ -275,7 +294,7 @@
   {
    "id": "status",
    "topic": "Where the game really is right now",
-   "day": 17,
+   "day": 19,
    "time": "18:00",
    "ai": false,
    "media": [
@@ -303,7 +322,7 @@
   {
    "id": "waitlist",
    "topic": "Launching in 2027. Join the waitlist.",
-   "day": 20,
+   "day": 22,
    "time": "18:00",
    "ai": false,
    "media": [
