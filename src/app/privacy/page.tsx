@@ -113,15 +113,18 @@ export default function PrivacyPage() {
       <ul className={list}>
         <li>You can play without an account, a name or an email address.</li>
         <li>
-          Your progress, settings and playtime are stored only in your browser,
-          because the game cannot save without them (section 25 (2) no. 2 TDDDG).
-          They are not sent to us. You can delete them in the game menu with
+          Your progress, settings, playtime and the last technical errors are
+          stored only in your browser, because the game cannot save your progress
+          or show its log without them (section 25 (2) no. 2 TDDDG). They are not
+          sent to us. You can delete them in the game menu with
           Start over or by clearing your browser data.
         </li>
         <li>The game contains no analytics and no advertising.</li>
         <li>
-          The feedback form only prepares a text on your device. We receive it
-          only if you send it to us yourself. We then use it to improve the game
+          The feedback form only prepares a text on your device: your answers,
+          device type, playtime, progress, frame rate and technical errors. You
+          see it in full before you send it, and we receive it only if you send
+          it to us yourself. We then use it to improve the game
           (Art. 6 (1) (f) GDPR).
         </li>
       </ul>
@@ -249,15 +252,18 @@ export default function PrivacyPage() {
         <ul className={list}>
           <li>Du kannst ohne Konto, Namen und E-Mail-Adresse spielen.</li>
           <li>
-            Spielstand, Einstellungen und Spielzeit werden nur in deinem Browser
-            gespeichert, weil das Spiel sonst nicht speichern kann (§ 25 Abs. 2
-            Nr. 2 TDDDG). Sie werden nicht an uns übertragen. Du löschst sie im
+            Spielstand, Einstellungen, Spielzeit und die letzten technischen
+            Fehler werden nur in deinem Browser gespeichert, weil das Spiel sonst
+            weder speichern noch sein Logbuch zeigen kann (§ 25 Abs. 2 Nr. 2
+            TDDDG). Sie werden nicht an uns übertragen. Du löschst sie im
             Spielmenü mit „Start over“ oder über die Browserdaten.
           </li>
           <li>Das Spiel enthält keine Analyse-Dienste und keine Werbung.</li>
           <li>
-            Das Feedback-Formular bereitet nur einen Text auf deinem Gerät vor.
-            Wir erhalten ihn erst, wenn du ihn uns selbst schickst. Wir nutzen
+            Das Feedback-Formular bereitet nur einen Text auf deinem Gerät vor:
+            deine Antworten, Gerätetyp, Spielzeit, Fortschritt, Bildrate und
+            technische Fehler. Du siehst ihn vollständig, bevor du ihn abschickst,
+            und wir erhalten ihn erst, wenn du ihn uns selbst schickst. Wir nutzen
             ihn dann, um das Spiel zu verbessern (Art. 6 Abs. 1 lit. f DSGVO).
           </li>
         </ul>
