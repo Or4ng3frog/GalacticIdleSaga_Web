@@ -124,11 +124,17 @@ const SAFARI = (
   </a>
 );
 
+const SAFARI_DE = (
+  <a href={`${PLAY}?lang=de`} className={link}>
+    play.galacticidlesaga.com
+  </a>
+);
+
 export const EN: Text = {
   title: "Welcome to the closed alpha",
   other: ["Deutsch", "/alpha/de"],
   intro:
-    "Thank you for testing Galactic Idle Saga. You rebuild a lost colony, lead a team of heroes and open the Nexus Gate to new worlds. It runs in your browser, with no account and no download.",
+    "Thank you for testing Galactic Idle Saga. You rebuild a lost colony, lead a team of heroes and open the Nexus Gate to new worlds. It runs in your browser, with no account and no download. Play in English or German and switch at any time, on the start screen or in the menu.",
   alts: ["The colony around the Nexus Core", "A battle against a planet boss", "Choosing a world at the Nexus Gate"],
   ios: "On iPhone and iPad",
   iosLead: (
@@ -217,12 +223,12 @@ export const DE: Text = {
   title: "Willkommen zur geschlossenen Alpha",
   other: ["English", "/alpha"],
   intro:
-    "Danke, dass du Galactic Idle Saga testest. Du baust eine verlorene Kolonie wieder auf, führst ein Team von Helden und öffnest das Nexus Gate zu neuen Welten. Das Spiel läuft im Browser, ohne Konto und ohne Download. Es ist auf Englisch, Feedback kannst du auf Deutsch geben.",
-  alts: ["Die Kolonie rund um den Nexus Core", "Ein Kampf gegen einen Planetenboss", "Auswahl einer Welt am Nexus Gate"],
+    "Danke, dass du Galactic Idle Saga testest. Du baust eine verlorene Kolonie wieder auf, führst ein Team von Helden und öffnest das Nexus-Tor zu neuen Welten. Das Spiel läuft im Browser, ohne Konto und ohne Download. Du kannst es auf Deutsch oder Englisch spielen und jederzeit wechseln: oben auf dem Startbildschirm oder im Menü.",
+  alts: ["Die Kolonie rund um den Nexuskern", "Ein Kampf gegen einen Planetenboss", "Auswahl einer Welt am Nexus-Tor"],
   ios: "Auf iPhone und iPad",
   iosLead: (
     <>
-      Leg das Spiel auf den Home-Bildschirm, bevor du spielst. Öffne {SAFARI} in Safari und geh dann so vor.
+      Leg das Spiel auf den Home-Bildschirm, bevor du spielst. Öffne {SAFARI_DE} in Safari und geh dann so vor.
     </>
   ),
   labels: ["Teilen", "Zum Home-Bildschirm", "Als Web-App öffnen", "Hinzufügen"],
@@ -240,15 +246,15 @@ export const DE: Text = {
     "Prüfe, ob du wirklich in Safari bist. Links aus Chats öffnen sich oft in der jeweiligen App. Kopiere die Adresse und füge sie in Safari ein.",
     "Verlasse das private Surfen. Dort ist der Spielstand weg, sobald du den Tab schließt.",
     "Scrolle im Teilen-Menü ganz nach unten und tippe auf „Aktionen bearbeiten“. Dort lässt sich der Eintrag hinzufügen.",
-    "Fehlt er weiterhin? Dann spiel in Safari und kopiere ab und zu deinen Sicherungscode: Menu, dann Back up save.",
+    "Fehlt er weiterhin? Dann spiel in Safari und kopiere ab und zu deinen Sicherungscode: Menü, dann „Spielstand sichern“.",
   ],
   move: "Schon in Safari angefangen?",
   moveLead: "Du kannst deinen Fortschritt mitnehmen.",
   moveList: [
-    "Öffne in Safari im Spiel Menu, dann Back up save, und tippe auf Copy code.",
+    "Öffne in Safari im Spiel das Menü, dann „Spielstand sichern“, und tippe auf „Code kopieren“.",
     "Leg das Spiel auf den Home-Bildschirm und starte es über das Symbol.",
-    "Weck den Nexus Core und öffne wieder Menu, dann Back up save.",
-    "Füge den Code unter Load code ein und tippe zweimal auf Replace save.",
+    "Weck den Nexuskern und öffne wieder das Menü, dann „Spielstand sichern“.",
+    "Füge den Code unter „Code laden“ ein und tippe zweimal auf „Spielstand ersetzen“.",
   ],
   moveEnd: "Spiel danach nur noch über das Symbol. Der Stand in Safari läuft nicht mit.",
   pc: "Auf Android und am Computer",
@@ -259,7 +265,7 @@ export const DE: Text = {
   helpList: [
     "Spiel etwa 15 Minuten, ohne Vorbereitung.",
     "Schau am nächsten Tag wieder rein und sieh nach, was deine Kolonie verdient hat.",
-    "Öffne Menu, dann Give feedback. Es sind fünf kurze Fragen. Das Spiel macht aus deinen Antworten einen Text, den du an die Person schickst, die dich eingeladen hat.",
+    "Öffne das Menü, dann „Feedback geben“. Es sind fünf kurze Fragen. Das Spiel macht aus deinen Antworten einen Text, den du an die Person schickst, die dich eingeladen hat.",
   ],
   honest: "Ehrlich hilft mehr als höflich. Schreib, wo du hängen geblieben bist, was zäh war und wann du aufhören wolltest.",
   gl: "Das Spiel startet nicht?",
@@ -295,7 +301,7 @@ export const DE: Text = {
   goodList: [
     "Das ist eine frühe Version. Werte und Ansichten ändern sich noch.",
     "Echtes Geld kannst du in dieser Version nicht ausgeben.",
-    "Dein Fortschritt liegt nur auf deinem Gerät. Über Menu, dann Back up save bekommst du einen Code zum Sichern.",
+    "Dein Fortschritt liegt nur auf deinem Gerät. Über Menü, dann „Spielstand sichern“ bekommst du einen Code zum Sichern.",
     <>
       Fragen? Schreib an <Mail />.
     </>,
@@ -354,7 +360,7 @@ export function AlphaGuide({ t, lang }: { t: Text; lang: "en" | "de" }) {
         <H id="android">{t.pc}</H>
         <p>{t.pcText}</p>
         <a
-          href={PLAY}
+          href={`${PLAY}?lang=${lang}`}
           className="inline-flex min-h-12 items-center rounded-lg bg-[color:var(--color-gold)] px-7 font-semibold text-[color:var(--color-abyss)] transition-opacity hover:opacity-90"
         >
           {t.play}
